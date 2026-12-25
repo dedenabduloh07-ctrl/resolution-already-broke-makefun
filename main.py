@@ -1,7 +1,8 @@
 """Broke It at 12:01 - entry program.
 
 Writes one judged text artifact. Revised after a first draft test: tightened for punch and clarity.
-The gate assert fails loudly instead of shipping an over-long line.
+Whitespace is normalised to a single line, and the gate assert fails
+loudly instead of shipping an over-long line.
 """
 import os
 from pathlib import Path
@@ -11,7 +12,8 @@ LIMIT = 160
 
 
 def main() -> None:
-    text = LINE.strip()
+    text = " ".join(LINE.split())
+    assert "\n" not in text, "entry must stay on one line"
     assert 1 <= len(text) <= LIMIT, f"line is {len(text)} chars, limit {LIMIT}"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
